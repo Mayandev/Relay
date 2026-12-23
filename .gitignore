@@ -1,0 +1,15 @@
+.DS_Store
+*.app
+*.dmg
+*.zip
+*.dSYM/
+.build/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+/FollowUp-*.png
+/landing/coast.png
+/Tests/验证报告.md

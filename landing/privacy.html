@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>隐私政策 · Relay</title>
+<meta name="description" content="了解 Relay 在 Mac 上保存哪些数据，哪些功能会连接第三方服务，以及如何管理或删除数据。">
+<link rel="canonical" href="https://relaytodo.pages.dev/privacy">
+<meta property="og:title" content="Privacy Policy · Relay">
+<meta property="og:description" content="How Relay handles chats, tasks, connected services and website analytics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relaytodo.pages.dev/privacy">
+<meta property="og:image" content="https://relaytodo.pages.dev/share.png">
+<link rel="icon" href="icon.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: radial-gradient(ellipse 620px 380px at 58% 0, #13224280, transparent) }
+  .policy { width: min(704px, 88vw); margin: clamp(48px, 7vw, 92px) auto 80px; overflow-wrap: anywhere }
+  .policy h1 { font-size: clamp(32px, 6vw, 58px); letter-spacing: -.04em }
+  .policy:lang(ja) h1 { font-size: clamp(24px, 6.8vw, 50px) }
+  .policy time { display: block; font-size: 14px; color: #adb6ca; margin: 12px 0 28px }
+  .policy p { margin-top: 12px; color: #c2c6d1; line-height: 1.8 }
+  .policy .lead { font-size: clamp(17px, 2vw, 20px); color: #eef2ff; line-height: 1.65; padding-bottom: 32px; border-bottom: 1px solid var(--edge) }
+  .policy h2 { margin-top: 38px; font-size: clamp(20px, 3vw, 24px); letter-spacing: -.018em }
+  .policy code { color: #d6e4ff; font: .9em/1.6 ui-monospace, monospace }
+  @media (max-width: 400px) { header { padding-inline: 12px } .controls { gap: 6px } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="icon.webp" alt="" width="36" height="36">Relay</a>
+  <div class="controls">
+    <div class="languages">
+      <button id="language" aria-expanded="false" aria-controls="locales" aria-haspopup="menu">简体中文</button>
+      <div id="locales" role="menu" aria-label="语言" hidden>
+        <button role="menuitemradio" tabindex="-1" value="auto">自动</button>
+        <button role="menuitemradio" tabindex="-1" value="zh-Hans" lang="zh-Hans">简体中文</button>
+        <button role="menuitemradio" tabindex="-1" value="zh-Hant" lang="zh-Hant">繁體中文</button>
+        <button role="menuitemradio" tabindex="-1" value="en" lang="en">English</button>
+        <button role="menuitemradio" tabindex="-1" value="ja" lang="ja">日本語</button>
+      </div>
+    </div>
+    <a class="small" href="index.html" id="back">首页</a>
+  </div>
+</header>
+<main class="policy">
+  <article lang="zh-Hans" data-home="首页">
+    <h1>隐私政策</h1>
+    <time datetime="2026-12-22">更新于 2026 年 12 月 22 日</time>
+    <p class="lead">Relay 默认在你的 Mac 上用本地规则整理对话，清单也保存在这台 Mac 上。启用模型总结后，你选择的服务会收到相关的对话片段。</p>
+
+    <h2>Relay 在 Mac 上读取和保存什么</h2>
+    <p>Relay 读取 Cursor、Codex、Claude Code 和 Gemini CLI 在本机可访问的对话记录，从标题、回复和链接中提取待办。文件监听会发现新回复。可选的 Hook 在本机传递对话结束或等待授权等状态。</p>
+    <p>清单包含待办、来源对话标识、原文片段、链接、提醒时间和处理状态。macOS 保存你的偏好设置。若你在 Relay 中授权 Cursor，Relay 会把授权凭据保存在 macOS 钥匙串里。</p>
+
+    <h2>哪些功能会联网</h2>
+    <p>使用模型总结时，Relay 会把对话标题、回复或排查结果片段、链接标签和相关待办交给你选择的模型服务。选择本机模型时，请求发往指定的本机端口。该服务是否再转发请求取决于它的配置。</p>
+    <p>开启智能跟进后，Relay 通过已登录的命令行工具向 GitHub、GitLab 或 Vercel查询链接所指的 PR、MR 或部署状态。主动发起原对话排查时，对应客户端会收到待办内容、相关链接和排查请求。</p>
+    <p>下载应用和检查更新会连接 GitHub，按需安装 Cursor 运行组件会连接 Node.js 的下载服务。各服务按自己的隐私政策处理并保留收到的数据。</p>
+
+    <h2>官网统计</h2>
+    <p>官网由 Cloudflare 托管。Cloudflare 会处理 IP 地址等请求信息，并通过 Web Analytics 统计访问量和加载性能。网站还统计下载、打开 GitHub 或发布页、切换预览和演示步骤等点击。每个自定义事件只写入操作类型和页面语言。浏览器在本地保存你的语言选择。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a></p>
+
+    <h2>管理和删除数据</h2>
+    <p>在「设置」中可以切回本地规则、断开 Cursor 连接、关闭智能跟进或自动更新检查，也可以移除 Hook。退出 Relay 可停止对话监听。清除浏览器中的本站数据可重置网站语言。</p>
+    <p>已完成和已忽略的待办会保留在本机，直到你清除清单。要删除整份清单，请先退出 Relay，再移除 <code>~/Library/Application Support/FollowUp/checklist.json</code>。原始对话由各客户端管理，再次启动 Relay 时可能会重新提取待办。</p>
+
+    <h2>联系维护者</h2>
+    <p>如有隐私问题，可以通过 GitHub 联系 Relay 的维护者 Mayandev。议题公开可见，请隐去对话内容、私人链接和账号信息。<a href="https://github.com/Mayandev/Relay/issues">GitHub Issues</a></p>
+  </article>
+
+  <article lang="zh-Hant" data-home="首頁" hidden>
+    <h1>隱私權政策</h1>
+    <time datetime="2026-12-22">更新於 2026 年 12 月 22 日</time>
+    <p class="lead">Relay 預設在你的 Mac 上以本機規則整理對話，清單也儲存在這台 Mac 上。啟用模型摘要後，你選擇的服務會收到相關對話片段。</p>
+
+    <h2>Relay 在 Mac 上讀取與儲存的資料</h2>
+    <p>Relay 讀取 Cursor、Codex、Claude Code 和 Gemini CLI 在本機可存取的對話紀錄，從標題、回覆和連結中擷取待辦事項。檔案監聽會偵測新回覆。選用的 Hook 會在本機傳遞對話結束或等待授權等狀態。</p>
+    <p>清單包含待辦事項、來源對話識別碼、原文片段、連結、提醒時間和處理狀態。macOS 會儲存你的偏好設定。若你在 Relay 中授權 Cursor，Relay 會將授權憑證儲存在 macOS 鑰匙圈中。</p>
+
+    <h2>哪些功能會連上網路</h2>
+    <p>使用模型摘要時，Relay 會將對話標題、回覆或調查結果片段、連結標籤和相關待辦事項交給你選擇的模型服務。選用本機模型時，請求會送往指定的本機連接埠。該服務是否繼續轉送請求取決於其設定。</p>
+    <p>開啟智慧跟進後，Relay 會透過已登入的命令列工具向 GitHub、GitLab 或 Vercel查詢連結所指的 PR、MR 或部署狀態。當你主動在原對話中發起調查，對應的用戶端會收到待辦內容、相關連結和調查請求。</p>
+    <p>下載應用程式與檢查更新會連線至 GitHub，按需安裝 Cursor 執行元件會連線至 Node.js 的下載服務。各服務會依照自己的隱私權政策處理並保留收到的資料。</p>
+
+    <h2>網站統計</h2>
+    <p>網站由 Cloudflare 託管。Cloudflare 會處理 IP 位址等請求資訊，並透過 Web Analytics 統計瀏覽量與載入效能。網站另行統計下載、開啟 GitHub 或版本頁面、切換預覽和示範步驟等點擊。每個自訂事件只寫入操作類型與頁面語言。瀏覽器會在本機儲存你的語言選擇。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a></p>
+
+    <h2>管理與刪除資料</h2>
+    <p>你可以在「設定」中切回本機規則、中斷 Cursor 連線、關閉智慧跟進或自動檢查更新，也可以移除 Hook。結束 Relay 可停止監聽對話。清除瀏覽器中的本站資料可重設網站語言。</p>
+    <p>已完成和已忽略的待辦事項會保留在本機，直到你清除清單。若要刪除整份清單，請先結束 Relay，再移除 <code>~/Library/Application Support/FollowUp/checklist.json</code>。原始對話由各用戶端管理，再次啟動 Relay 時可能會重新擷取待辦事項。</p>
+
+    <h2>聯絡維護者</h2>
+    <p>若有隱私權問題，可以透過 GitHub 聯絡 Relay 維護者 Mayandev。議題公開可見，請隱去對話內容、私人連結和帳號資訊。<a href="https://github.com/Mayandev/Relay/issues">GitHub Issues</a></p>
+  </article>
+
+  <article lang="en" data-home="Home" hidden>
+    <h1>Privacy Policy</h1>
+    <time datetime="2026-12-22">Updated December 22, 2026</time>
+    <p class="lead">By default, Relay uses local rules to process chats on your Mac and keeps your task list there. If you turn on model summaries, your chosen service receives relevant chat excerpts.</p>
+
+    <h2>What Relay reads and stores on your Mac</h2>
+    <p>Relay reads locally available chat records from Cursor, Codex, Claude Code, and Gemini CLI. It uses titles, replies, and links to identify tasks. File monitoring detects new replies. Optional hooks signal events locally, such as a finished conversation or a request for permission.</p>
+    <p>Your list includes tasks, source chat IDs, excerpts, links, reminder times, and status. macOS stores your preferences. If you authorize Cursor through Relay, Relay saves the credentials in macOS Keychain.</p>
+
+    <h2>When Relay connects to other services</h2>
+    <p>For model summaries, Relay sends chat titles, excerpts from replies or investigation results, link labels, and related tasks to the model service you choose. If you select a local model, Relay sends requests to the port you specify on your Mac. The service’s configuration determines whether it forwards them.</p>
+    <p>Smart follow-up uses signed-in command-line tools to check linked pull requests, merge requests, or deployments on GitHub, GitLab, or Vercel. When you start an investigation in the original chat, the client receives the task details, related links, and your request.</p>
+    <p>App downloads and update checks contact GitHub. Installing the optional Cursor runtime contacts the Node.js download service. Each service handles and retains the data it receives under its own privacy policy.</p>
+
+    <h2>Website analytics</h2>
+    <p>Cloudflare hosts this site and processes request information such as IP addresses. We use Cloudflare Web Analytics to measure traffic and page performance. We also count clicks on downloads, GitHub and release links, preview controls, and demo steps. Our custom events record only the action and page language. Your browser stores your language preference locally. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
+
+    <h2>Managing and deleting your data</h2>
+    <p>In Settings, you can switch to local rules, disconnect Cursor, turn off smart follow-up or automatic update checks, and remove hooks. Quit Relay to stop monitoring chats. Clear this site’s data in your browser to reset the language preference.</p>
+    <p>Completed and ignored tasks stay on your Mac until you clear the list. To delete the entire list, quit Relay and remove <code>~/Library/Application Support/FollowUp/checklist.json</code>. Each client manages its own chat history. Relay may extract tasks from that history again when you reopen it.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions, contact Mayandev, Relay’s maintainer, on GitHub. Issues are public, so please omit chat excerpts, private links, and account details. <a href="https://github.com/Mayandev/Relay/issues">GitHub Issues</a></p>
+  </article>
+
+  <article lang="ja" data-home="ホーム" hidden>
+    <h1>プライバシーポリシー</h1>
+    <time datetime="2026-12-22">最終更新日 2026年12月22日</time>
+    <p class="lead">Relay は初期設定では Mac 上でローカルルールを使ってチャットを整理し、タスク一覧も同じ Mac に保存します。モデルによる要約を有効にすると、選択したサービスに関連するチャットの抜粋を送信します。</p>
+
+    <h2>Mac 上で読み取り、保存する情報</h2>
+    <p>Relay は Cursor、Codex、Claude Code、Gemini CLI のローカルで読み取れるチャット履歴から、タイトル、返信、リンクを使ってタスクを抽出します。ファイルの監視で新しい返信を検出します。任意で設定できるフックは、会話の終了や許可待ちなどの状態を Mac 内で伝えます。</p>
+    <p>一覧にはタスク、元のチャットの ID、原文の抜粋、リンク、リマインダーの時刻、進捗状況が含まれます。環境設定は macOS が保存します。Relay で Cursor を認証すると、認証情報は macOS のキーチェーンに保存されます。</p>
+
+    <h2>外部サービスへの接続</h2>
+    <p>モデルで要約する際は、チャットのタイトル、返信や調査結果の抜粋、リンクのラベル、関連タスクを選択したサービスに送信します。ローカルモデルの場合は、Mac 上の指定したポートに送信します。その先に転送されるかどうかはサービスの設定によります。</p>
+    <p>スマートフォローアップを有効にすると、ログイン済みのコマンドラインツールを使って GitHub、GitLab、Vercelに、リンク先の PR、MR、デプロイの状態を問い合わせます。元のチャットで調査を開始すると、該当するクライアントにタスクの内容、関連リンク、調査依頼を渡します。</p>
+    <p>アプリのダウンロードやアップデートの確認では GitHub に、オプションの Cursor 実行環境のインストールでは Node.js の配信サービスに接続します。各サービスはそれぞれのプライバシーポリシーに従って受信したデータを処理、保管します。</p>
+
+    <h2>ウェブサイトのアクセス解析</h2>
+    <p>このサイトは Cloudflare がホストし、IP アドレスなどのリクエスト情報を処理します。Cloudflare Web Analytics でアクセス数と表示速度を測定します。また、ダウンロード、GitHub やリリースへのリンク、プレビューやデモの切り替えのクリック数を集計します。独自のイベントに記録するのは操作の種類とページの言語だけです。言語設定はブラウザに保存されます。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare のプライバシーポリシー</a></p>
+
+    <h2>データの管理と削除</h2>
+    <p>「設定」でローカルルールに戻す、Cursor の接続を解除する、スマートフォローアップや自動アップデート確認をオフにする、フックを削除するといった操作ができます。Relay を終了すると監視が止まります。言語設定はブラウザでこのサイトのデータを消去するとリセットされます。</p>
+    <p>完了または無視したタスクは、一覧を消去するまで Mac に残ります。一覧全体を削除するには、Relay を終了してから <code>~/Library/Application Support/FollowUp/checklist.json</code> を削除してください。元のチャット履歴は各クライアントが管理するため、次回起動時にタスクが再び抽出されることがあります。</p>
+
+    <h2>お問い合わせ</h2>
+    <p>プライバシーに関するご質問は、GitHub で Relay のメンテナー Mayandev にお寄せください。投稿は公開されるため、会話の内容、非公開リンク、アカウント情報は伏せてください。<a href="https://github.com/Mayandev/Relay/issues">GitHub Issues</a></p>
+  </article>
+</main>
+<script src="locale.js"></script>
+<script>
+setupLanguagePicker(language => {
+  for (const article of document.querySelectorAll('article')) {
+    article.hidden = article.lang !== language;
+    if (article.hidden) continue;
+    document.title = article.querySelector('h1').textContent + ' · Relay';
+    document.querySelector('meta[name="description"]').content = article.querySelector('.lead').textContent;
+    document.querySelector('#back').textContent = article.dataset.home;
+  }
+});
+</script>
+</body>
+</html>

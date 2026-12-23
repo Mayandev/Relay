@@ -1,0 +1,8 @@
+{
+  "name": "followup-cursor",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@magpie-community/opencode-cursor-auth": "0.2.79"
+  }
+}

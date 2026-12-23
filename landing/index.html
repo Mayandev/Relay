@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://static.cloudflareinsights.com">
+<link rel="preconnect" href="https://cloudflareinsights.com" crossorigin>
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Relay 汇总 Cursor、Codex、Claude Code 和 Gemini CLI 对话里的待办和链接。原生 macOS 应用，安装包仅约 2 MB。">
+<link rel="canonical" href="https://relaytodo.pages.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Relay">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Relay · One inbox for your AI coding tasks">
+<meta property="og:description" content="A native Mac app for follow-ups from Cursor, Codex, Claude Code, and Gemini CLI. Just ~2 MB to download.">
+<meta property="og:image" content="https://relaytodo.pages.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Relay for Mac showing the inbox with a preview, a rollout, and a pull request ready to merge.">
+<meta property="og:url" content="https://relaytodo.pages.dev/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relay · One inbox for your AI coding tasks">
+<meta name="twitter:description" content="Collect follow-ups from Cursor, Codex, Claude Code, and Gemini CLI. A native Mac app, just ~2 MB.">
+<meta name="twitter:image" content="https://relaytodo.pages.dev/share.png">
+<meta name="twitter:image:alt" content="Relay inbox with an app preview, a staged rollout, and a pull request.">
+<title data-text="title">Relay · Mac 上的 AI 编程待办清单</title>
+<link rel="icon" href="icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Relay",
+  "url": "https://relaytodo.pages.dev/",
+  "description": "A native Mac inbox for coding tasks and links from Cursor, Codex, Claude Code, and Gemini CLI.",
+  "image": "https://relaytodo.pages.dev/share.png",
+  "screenshot": "https://relaytodo.pages.dev/en-light.png",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 14 or later",
+  "inLanguage": ["en", "zh-Hans", "zh-Hant", "ja"],
+  "softwareVersion": "0.1.2",
+  "downloadUrl": "https://github.com/Mayandev/Relay/releases/tag/v0.1.2",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+<header>
+  <a href="#home" class="brand"><img src="icon.webp" alt="" width="36" height="36">Relay</a>
+  <nav aria-label="主要导航"><a href="#preview" data-text="preview">应用预览</a><a href="#pin" data-event="preview_pin" data-text="pin">置顶小窗</a><a href="#how" data-text="features">工作流程</a><a href="#faq" data-text="faq">常见问题</a></nav>
+  <div class="controls">
+    <div class="languages">
+      <button id="language" aria-expanded="false" aria-controls="locales" aria-haspopup="menu">简体中文</button>
+      <div id="locales" role="menu" aria-label="语言" hidden>
+        <button role="menuitemradio" tabindex="-1" value="auto">自动</button>
+        <button role="menuitemradio" tabindex="-1" value="zh-Hans" lang="zh-Hans">简体中文</button>
+        <button role="menuitemradio" tabindex="-1" value="zh-Hant" lang="zh-Hant">繁體中文</button>
+        <button role="menuitemradio" tabindex="-1" value="en" lang="en">English</button>
+        <button role="menuitemradio" tabindex="-1" value="ja" lang="ja">日本語</button>
+      </div>
+    </div>
+    <a class="small" href="#download" data-text="download">下载</a>
+  </div>
+</header>
+<section class="intro">
+  <div class="light" aria-hidden="true">
+    <div class="beams">
+      <i></i><i class="glint"></i><i></i><i class="glint"></i><i class="glint"></i>
+      <i class="glint"></i><i class="glint"></i><i class="glint"></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="footprint"><span data-text="native">原生 macOS 应用</span><strong data-text="size">安装包仅约 2 MB</strong></div>
+    <h1><span data-text="heading">所有对话，</span><span data-text="next">一张清单</span></h1>
+    <p data-text="intro">Relay 整理 AI 编程对话里的待办和链接。</p>
+    <a class="download" id="download" data-event="download_arm64" href="https://github.com/Mayandev/Relay/releases/download/v0.1.2/Relay-0.1.2-arm64.dmg" download>
+      <i class="shimmer" aria-hidden="true"></i>
+      <i class="arrow" aria-hidden="true"></i><span data-text="arm">下载 Apple 芯片版</span><span class="size">2.01 MB</span>
+    </a>
+    <div class="meta">
+      <span>macOS 14+</span>
+      <a data-event="download_intel" href="https://github.com/Mayandev/Relay/releases/download/v0.1.2/Relay-0.1.2-x86_64.dmg" download><span data-text="intel">下载 Intel 版</span> (2.06 MB) ↓</a>
+      <a href="#install" data-text="installGuide">首次打开指南</a>
+    </div>
+  </div>
+  <div id="preview">
+    <div class="stage">
+      <div class="screens">
+        <img id="window" data-theme="dark" src="dark-1720.webp" srcset="dark-800.webp 800w, dark-920.webp 920w, dark-1720.webp 1720w" sizes="(max-width: 820px) 90vw, min(860px, 86vw)" alt="Relay 深色清单，包含部署验收和合并状态" width="1840" height="1250" fetchpriority="high">
+        <img data-theme="light" alt="" width="1840" height="1250" sizes="(max-width: 820px) 90vw, min(860px, 86vw)" aria-hidden="true" fetchpriority="low" decoding="async">
+      </div>
+    </div>
+    <div role="group" class="switch" aria-label="界面预览">
+      <button data-mode="dark" aria-pressed="true" data-text="dark">深色</button>
+      <button data-mode="light" aria-pressed="false" data-text="light">浅色</button>
+    </div>
+  </div>
+</section>
+<section class="sources" aria-label="Cursor · Codex · Claude Code · Gemini CLI">
+  <span><img src="Cursor.webp" alt="" width="30" height="30" loading="lazy">Cursor</span><span><img src="ChatGPT.webp" alt="" width="30" height="30" loading="lazy">Codex</span>
+  <span><img src="Claude.webp" alt="" width="30" height="30" loading="lazy">Claude Code</span><span><img src="GeminiCLI.webp" alt="" width="30" height="30" loading="lazy">Gemini CLI</span>
+</section>
+<section id="pin" class="section" aria-labelledby="pin-title">
+  <div class="pin-copy">
+    <h2 id="pin-title" data-text="statusTitle">把待办钉在桌面上</h2>
+    <p data-text="statusBody">切到编辑器或浏览器，小窗依然在最上层。打开预览、复制 PR 链接，做完一项就勾掉。</p>
+    <p data-text="pinWaiting">等评审时，先折叠「等待中」。到了检查时间，任务会自动回到待处理。</p>
+    <div class="shortcut"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd><span data-text="pinShortcut">在 Relay 中切换置顶小窗</span></div>
+  </div>
+  <div class="desktop">
+    <div class="mini-window">
+      <img src="pin.webp" alt="Relay · 置顶小窗" width="644" height="478" loading="lazy" decoding="async" fetchpriority="low">
+      <button type="button" aria-expanded="true" aria-label="折叠等待中的任务" data-event="preview_pin"></button>
+    </div>
+  </div>
+</section>
+<section id="how" class="section">
+  <div class="story">
+    <h2 data-text="featureHeading">「PR 合入后，提醒我验收」</h2>
+    <p data-text="story">几个对话提到同一个 PR，清单里只记一条合入确认。合入后，Relay 自动勾掉它，把验收移到待处理。</p>
+  </div>
+  <div class="flow">
+    <div class="steps" role="group" aria-label="PR #118">
+      <button data-step="waiting" aria-pressed="true"><span data-text="submitted">PR 已提交</span><small data-text="submittedBody">先放进等待中，随时复制评审链接。</small></button>
+      <button data-step="failed" aria-pressed="false"><span data-text="failed">CI 失败</span><small data-text="failedBody">回到原对话，带着失败信息继续排查。</small></button>
+      <button data-step="merged" aria-pressed="false"><span data-text="merged">PR 已合入</span><small data-text="mergedBody">自动勾掉合入确认，把验收移到待处理。</small></button>
+    </div>
+    <div class="simulation" data-state="waiting">
+      <div class="snapshot">
+        <div class="caption"><img src="icon.webp" alt="" width="24" height="24">Relay<span data-text="sample">示例</span><button id="playback" aria-label="暂停演示" hidden></button></div>
+        <div class="demo-task"><i></i><span data-text="mergeTask">确认 PR #118 是否合入</span></div>
+        <p id="result" data-text="waitingResult">等待 CI 检查</p>
+        <div class="demo-task follow"><i></i><span data-text="testTask">验收窄屏播放栏</span></div>
+        <p id="next-result" data-text="laterResult">等待 PR #118 合入</p>
+      </div>
+    </div>
+  </div>
+  <div class="benefits">
+    <article><h3 data-text="groupTitle">存疑的先放进建议</h3><p data-text="groupBody">对照原话再决定要不要收下。建议不会弹通知，也不会挤进桌面小窗。标记误报后，相同事项会被过滤。</p></article>
+    <article><h3 data-text="resumeTitle">接着原对话做</h3><p data-text="resumeBody">点任务回到 Cursor 或 Codex。Claude Code 和 Gemini CLI 可以复制续聊命令，在原项目目录执行。</p></article>
+  </div>
+</section>
+<section id="faq" class="section faq">
+  <h2 data-text="faq">常见问题</h2>
+  <div>
+<details id="install" open>
+  <summary data-text="installQ">Apple 无法验证 Relay，怎么办？</summary>
+  <p data-text="installA">Relay 0.1.2 使用本地签名，尚未经过 Apple 公证。请先确认安装包来自官方 GitHub Release 且未经改动。</p>
+  <ol>
+    <li data-text="installDrag">打开 DMG，把 Relay 拖入「应用程序」，再从「应用程序」打开 Relay。</li>
+    <li data-text="installDone">如果看到「未打开 “Relay”」，点「完成」。</li>
+    <li data-text="installOpen">在尝试打开后的一小时内，前往「系统设置 → 隐私与安全性」，向下滚动到「安全性」。找到 Relay，点「仍要打开」，按提示确认。</li>
+  </ol>
+  <p data-text="installManaged">超过一小时，可再尝试打开一次 Relay，然后返回设置。确认后，这台 Mac 会记住对该版本的许可。如果公司管理的 Mac 上没有这个选项，请联系 IT 管理员。</p>
+  <p><a href="https://github.com/Mayandev/Relay/releases/tag/v0.1.2" data-text="installRelease">核对官方安装包</a> · <a id="apple-support" href="https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac" data-text="installSupport">Apple 支持文档</a></p>
+</details>
+<details><summary data-text="trackingQ">怎么接入 GitHub、GitLab 和 Vercel？</summary><p data-text="trackingA">在 Mac 上安装并登录对应的官方命令行工具 gh、glab 或 vercel。在「设置 → 通用 → 智能跟进」查看安装情况。Relay 约每 5 分钟只读检查相关的 GitHub.com PR、GitLab.com MR、CI 和 Vercel 部署。Vercel 就绪后仍需人工验收。</p></details>
+<details><summary data-text="stepQ">怎样设置合入后提醒？</summary><p data-text="stepA">在带有 PR 或 MR 链接的待办右侧点「更多操作」，选择「合入后提醒我」，写下要验收的内容。部署就绪也支持同样的设置。</p></details>
+<details><summary data-text="continueQ">如何接着原对话排查？</summary><p data-text="continueA">点待办右侧的箭头，复制跟进内容并回到 Cursor 或 Codex。Claude Code 和 Gemini CLI 可复制续聊命令。在兼容的命令行客户端和原项目目录可用时，更多菜单可直接发起排查，使用对应账号额度。</p></details>
+<details><summary data-text="cursorQ">只用 Cursor 可以吗？</summary><p data-text="cursorA">可以。首次打开默认使用本地规则。想用模型总结，在「设置 → 待办总结」选择 Cursor 账号，复用已登录的 Cursor CLI，或在浏览器授权。若本机缺少匹配的 Node.js，点击「下载组件」即可安装（约 53–55 MB）。对话监听和本地规则可直接使用。</p></details>
+<details><summary data-text="privacyQ">对话内容会发到哪里？</summary><p data-text="privacyA">本地规则在 Mac 上处理可读取的对话，清单保存在本机。启用模型后，Relay 会将标题、回复片段、链接标签和相关待办交给所选服务，使用对应账号额度。也可以接入本机模型服务。</p><p><a href="privacy.html" rel="privacy-policy" data-text="policy">隐私政策</a></p></details>
+<details><summary data-text="hooksQ">如何开始监听新对话？</summary><p data-text="hooksA">首次打开会显示使用引导，可选择整理方式和提醒，也可跳过。文件监听会自动启动。要在对话结束时立即触发整理，可在「设置 → 通用」安装对应的结束 Hook。Codex 用户还需在客户端的 Hooks 设置中信任 Relay 的 followup-stop 命令。</p></details>
+<details><summary data-text="languageQ">如何切换语言？</summary><p data-text="languageA">Relay 默认跟随 macOS，支持简体中文、繁体中文、英语和日语。在「设置 → 通用」更改界面语言。使用模型时，可在「待办总结」单独选择生成语言并点「应用」。新生成或更新的待办会使用所选语言，已有内容保留原文。</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="#home" class="brand"><img src="icon.webp" alt="" width="32" height="32">Relay</a>
+  <div class="footer-links">
+    <a href="privacy.html" rel="privacy-policy" data-text="policy">隐私政策</a>
+    <a data-event="github" href="https://github.com/Mayandev/Relay">GitHub</a>
+    <a data-event="release" href="https://github.com/Mayandev/Relay/releases/tag/v0.1.2" data-text="footer">下载 Relay 0.1.2 ↗</a>
+  </div>
+</footer>
+<script src="locale.js" defer></script>
+<script src="language.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

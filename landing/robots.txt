@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /events/
+
+Sitemap: https://relaytodo.pages.dev/sitemap.xml
